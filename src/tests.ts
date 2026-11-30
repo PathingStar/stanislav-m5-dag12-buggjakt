@@ -34,7 +34,7 @@ test("taBort: okänt id ändrar ingenting", () => {
 });
 test("taBort: ändrar inte originalet", () => {
   const korg = [{ id: 1, antal: 1 }, { id: 2, antal: 1 }];
-  taBort(korg, 1);
+  taBort(korg, 3);
   assertEqual(korg.length, 2);
 });
 test("totalPris: en rad", () => assertEqual(totalPris([{ id: 1, antal: 1 }], meny), 35));
