@@ -2,7 +2,7 @@ import type { Ratt, KorgRad } from "./typer";
 
 // Korgen är en lista av { id, antal }. Funktionerna ska inte ändra listan de får in, utan ge tillbaka en ny.
 
-export function laggTill(korg: KorgRad[], id: number | string): KorgRad[] {
+export function laggTill(korg: KorgRad[], id: number): KorgRad[] {
   const finns = korg.find((rad) => rad.id === id);
   if (finns) {
     return korg.map((rad) => (rad.id === id ? { ...rad, antal: rad.antal + 1 } : rad));
@@ -11,7 +11,7 @@ export function laggTill(korg: KorgRad[], id: number | string): KorgRad[] {
   return [...korg, {id: Number(id), antal: 1 }];
 }
 
-export function taBort(korg: KorgRad[], id: number | string): KorgRad[] {
+export function taBort(korg: KorgRad[], id: number ): KorgRad[] {
   const index = korg.findIndex((rad) => rad.id === Number(id));
    
   if (index != undefined && index > -1){
@@ -35,5 +35,6 @@ export function totalPris(korg: KorgRad[], meny: Ratt[]): number {
 }
 
 export function antalSt(korg: KorgRad[]): number {
+  /* korg.forEach((kr)=>console.log(kr)) */
   return korg.reduce((summa, rad) => summa + rad.antal, 0);
 }

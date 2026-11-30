@@ -26,7 +26,9 @@ function ritaMeny(): void {
 function ritaKorg(): void {
   visaKorg(korgEl, korg, meny, kommentarEl.value);
   antalEl.textContent = String(antalSt(korg));
+  
   sparaKorg(korg);
+
 }
 
 menyEl.addEventListener("click", (handelse) => {
@@ -37,7 +39,7 @@ menyEl.addEventListener("click", (handelse) => {
   if (!knapp) {
     return;
   }
-  korg = laggTill(korg, knapp.dataset.id ?? "");
+  korg = laggTill(korg, Number( knapp.dataset.id ?? ""));
   ritaKorg();
   visaStatus(statusEl, "Lagt i korgen");
 });
@@ -50,7 +52,7 @@ korgEl.addEventListener("click", (handelse) => {
   if (!knapp) {
     return;
   }
-  korg = taBort(korg, knapp.dataset.id ?? "");
+  korg = taBort(korg, Number( knapp.dataset.id ?? ""));
   ritaKorg();
   visaStatus(statusEl, "Borttagen");
 });
@@ -62,13 +64,16 @@ kommentarEl.addEventListener("input", ritaKorg);
 oppetEl.textContent = arOppetNu(new Date()) ? "Öppet just nu" : "Stängt just nu";
 
 async function start(): Promise<void> {
+
   try {
     meny = await hamtaMeny();
     ritaMeny();
     ritaKorg();
+    
   } catch (fel) {
     const text = fel instanceof Error ? fel.message : String(fel);
     visaStatus(statusEl, "Kunde inte ladda menyn: " + text);
   }
 }
 start();
+ 

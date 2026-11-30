@@ -11,5 +11,9 @@ export function laddaKorg(): KorgRad[] {
   if (text === null) {
     return [];
   }
-  return JSON.parse(text);
+  const korg:KorgRad[] = JSON.parse(text);
+  for (const element of korg) {
+    element.id=Number( element.id)
+  }
+  return korg
 }
