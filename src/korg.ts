@@ -7,12 +7,15 @@ export function laggTill(korg: KorgRad[], id: number | string): KorgRad[] {
   if (finns) {
     return korg.map((rad) => (rad.id === id ? { ...rad, antal: rad.antal + 1 } : rad));
   }
-  return [...korg, { id, antal: 1 }];
+  
+  return [...korg, {id: Number(id), antal: 1 }];
 }
 
 export function taBort(korg: KorgRad[], id: number | string): KorgRad[] {
   const index = korg.findIndex((rad) => rad.id === Number(id));
-  korg.splice(index, 1);
+  if (index != undefined) korg.splice(index, 1);
+  
+  
   return korg;
 }
 
